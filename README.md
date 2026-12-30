@@ -25,7 +25,7 @@ src/albums/
       glacier-walk.webp
 ```
 
-Supported extensions are `.jpg`, `.jpeg`, `.png`, and `.webp`. Filenames can be arbitrary; images are ordered alphabetically by filename, case-insensitively. The first image in that order is used as the album cover. The location folder name becomes the displayed title (hyphens are shown as spaces), and the date folder determines the album date. Invalid date folders or an unexpected directory depth fail the build with an error.
+Supported extensions are `.jpg`, `.jpeg`, `.png`, and `.webp`, in lowercase or uppercase. Filenames can be arbitrary; images are ordered alphabetically by filename, case-insensitively. The first image in that order is used as the album cover. The location folder name becomes the displayed title (hyphens are shown as spaces), and the date folder determines the album date. Invalid date folders or an unexpected directory depth fail the build with an error.
 
 Run `npm run build` to generate the static site in `dist/`, or `npm run preview` to preview the production build locally.
 

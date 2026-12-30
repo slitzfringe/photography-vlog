@@ -14,7 +14,7 @@ export type Album = {
 };
 
 const imageFiles = import.meta.glob<ImageMetadata>(
-  '/src/albums/**/*.{jpg,jpeg,png,webp}',
+  '/src/albums/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
   { eager: true, import: 'default' },
 );
 
