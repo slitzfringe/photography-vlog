@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import type { Album } from '../lib/albums';
+import { formatAlbumDate } from '../lib/albums';
+
+interface Props {
+  album: Album;
+  href: string;
+}
+
+const { album, href } = Astro.props;
+const cover = album.images[0];
+---
+
+<a class="album-card group block" href={href} aria-label={`View ${album.title}, ${formatAlbumDate(album.date)}`}>
+  <div class="image-frame aspect-[4/3]">
+    <Image
+      src={cover.src}
+      alt={`${album.title} — ${cover.filename.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ')}`}
+      width={Math.min(900, cover.src.width)}
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+  <div class="mt-4 flex items-start justify-between gap-4">
+    <div>
+      <h3 class="font-serif text-[1.55rem] leading-tight tracking-[-0.025em] text-paper">{album.title}</h3>
+      <p class="mt-1.5 text-xs tracking-wide text-muted">{formatAlbumDate(album.date)}</p>
+    </div>
+    <span class="pt-1 text-[0.66rem] uppercase tracking-[0.14em] text-muted">
+      {album.images.length} {album.images.length === 1 ? 'photo' : 'photos'}
+    </span>
+  </div>
+</a>

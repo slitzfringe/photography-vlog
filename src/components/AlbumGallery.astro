@@ -1,0 +1,66 @@
+---
+import { getImage, Image } from 'astro:assets';
+import 'photoswipe/style.css';
+import type { Album } from '../lib/albums';
+import { formatAlbumDate } from '../lib/albums';
+
+interface Props {
+  album: Album;
+}
+
+const { album } = Astro.props;
+const lightboxSources = await Promise.all(
+  album.images.map(({ src }) =>
+    getImage({
+      src,
+      width: Math.min(2000, src.width),
+      quality: 85,
+      format: 'webp',
+    }),
+  ),
+);
+---
+
+<section id="album-gallery" class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+  {
+    album.images.map((image, index) => {
+      const lightbox = lightboxSources[index];
+      const alt = `${album.title} — ${image.filename.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' ')}`;
+
+      return (
+        <a
+          class="mb-4 block break-inside-avoid overflow-hidden bg-neutral-900 focus-visible:outline focus-visible:outline-1 focus-visible:outline-paper"
+          href={lightbox.src}
+          data-pswp-width={lightbox.attributes.width}
+          data-pswp-height={lightbox.attributes.height}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open full-screen image: ${alt}`}
+        >
+          <Image
+            class="gallery-image"
+            src={image.src}
+            alt={alt}
+            width={Math.min(800, image.src.width)}
+            format="webp"
+            quality={80}
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      );
+    })
+  }
+</section>
+
+<script>
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '#album-gallery',
+    children: 'a',
+    pswpModule: () => import('photoswipe'),
+  });
+
+  lightbox.init();
+</script>

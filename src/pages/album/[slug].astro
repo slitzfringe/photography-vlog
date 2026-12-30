@@ -1,0 +1,51 @@
+---
+import AlbumGallery from '../../components/AlbumGallery.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatAlbumDate, getAlbums } from '../../lib/albums';
+import type { GetStaticPaths } from 'astro';
+import { siteConfig } from '../../site-config';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getAlbums().map((album) => ({
+    params: { slug: album.slug },
+    props: { album },
+  }));
+
+const { album } = Astro.props;
+const base = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+---
+
+<BaseLayout
+  title={`${album.title}, ${formatAlbumDate(album.date)} — ${siteConfig.photographer}`}
+  description={`${album.images.length} photographs from ${album.title}, captured ${formatAlbumDate(album.date)}.`}
+>
+  <main class="page-shell">
+    <header class="flex items-center justify-between border-b hairline py-6">
+      <a class="eyebrow tracking-[0.16em] text-paper" href={base}>{siteConfig.photographer}</a>
+      <a class="text-xs text-muted transition-colors hover:text-paper" href={`${base}#work`}>
+        <span aria-hidden="true">←</span> All albums
+      </a>
+    </header>
+
+    <section class="pb-12 pt-16 sm:pb-16 sm:pt-24">
+      <p class="eyebrow">{formatAlbumDate(album.date)} <span class="mx-2 text-muted/50">/</span> {album.images.length} photographs</p>
+      <h1 class="mt-5 font-serif text-[clamp(3.5rem,9vw,7.5rem)] leading-[0.92] tracking-[-0.06em] text-paper">
+        {album.title}
+      </h1>
+      <p class="mt-5 max-w-xl text-sm leading-7 text-muted">
+        A collection from {album.title}. Select any frame to view it full screen.
+      </p>
+    </section>
+
+    <div class="border-t hairline pt-6">
+      <AlbumGallery album={album} />
+    </div>
+
+    <footer class="flex items-center justify-between border-t hairline py-7 text-xs text-muted">
+      <a class="transition-colors hover:text-paper" href={`${base}#work`}>← Back to the archive</a>
+      <a class="transition-colors hover:text-paper" href={`mailto:${siteConfig.email}`}>Get in touch</a>
+    </footer>
+  </main>
+</BaseLayout>
